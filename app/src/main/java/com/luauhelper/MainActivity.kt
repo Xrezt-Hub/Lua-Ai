@@ -133,9 +133,9 @@ class MainActivity : Activity() {
                 val lang = part.substringBefore("\n", "").trim().ifEmpty { "code" }
                 val blk = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; background = box(Color.parseColor("#010409"), 8); setPadding(dp(10), dp(6), dp(10), dp(6)) }
                 val top = LinearLayout(this).apply { gravity = Gravity.CENTER_VERTICAL }
-                top.addView(TextView(this).apply { text = lang; setTextColor(Color.GRAY); textSize = 12f }, LinearLayout.LayoutParams(0, -2, 1f))
+                top.addView(TextView(this).apply { this.text = lang; setTextColor(Color.GRAY); textSize = 12f }, LinearLayout.LayoutParams(0, -2, 1f))
                 top.addView(TextView(this).apply {
-                    text = "Copy"; setTextColor(accent); textSize = 13f; setPadding(dp(8), dp(4), dp(8), dp(4))
+                    this.text = "Copy"; setTextColor(accent); textSize = 13f; setPadding(dp(8), dp(4), dp(8), dp(4))
                     setOnClickListener {
                         (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("code", code))
                         Toast.makeText(this@MainActivity, "Copied", Toast.LENGTH_SHORT).show()
